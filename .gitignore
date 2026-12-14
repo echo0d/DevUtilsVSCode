@@ -1,0 +1,7 @@
+node_modules/
+dist/
+catalog.json
+webview/app.bundle.js
+*.vsix
+.DS_Store
+*.log

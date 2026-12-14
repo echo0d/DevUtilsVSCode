@@ -1,0 +1,12 @@
+node_modules/**
+src/tools/**
+src/runtime/**
+scripts/**
+package-lock.json
+*.vsix
+.vscode/**
+
+docs/**
+webview/app.js
+webview/options.js
+webview/result-view.js

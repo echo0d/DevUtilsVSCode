@@ -1,0 +1,190 @@
+{
+  "JSON": {
+    "value": "{\"name\":\"开发工具箱\",\"version\":1,\"enabled\":true,\"tags\":[\"中文\",\"emoji🙂\"],\"empty\":null}",
+    "extra": ""
+  },
+  "HTML": {
+    "value": "<main><h1>你好，世界</h1><p class=\"intro\">Hello &amp; welcome</p></main>",
+    "extra": ""
+  },
+  "CSS": {
+    "value": ".card { color: #336699; padding: 12px 24px; }",
+    "extra": ""
+  },
+  "JavaScript": {
+    "value": "const users=[{name:\"小明\",age:18}];function greet(user){return `你好，${user.name}`;}console.log(users.map(greet));",
+    "extra": ""
+  },
+  "ERB": {
+    "value": "<ul><% users.each do |user| %><li><%= user.name %></li><% end %></ul>",
+    "extra": ""
+  },
+  "LESS": {
+    "value": "@primary: #336699; .card { color: @primary; .title { font-weight: bold; } }",
+    "extra": ""
+  },
+  "SCSS": {
+    "value": "$primary: #336699; .card { color: $primary; &:hover { opacity: 0.8; } }",
+    "extra": ""
+  },
+  "XML": {
+    "value": "<catalog><book id=\"1\"><title>中文 &amp; XML</title><price>29.9</price></book></catalog>",
+    "extra": ""
+  },
+  "SQL": {
+    "value": "select u.id,u.name,count(o.id) as total from users u left join orders o on o.user_id=u.id where u.active=1 group by u.id,u.name order by total desc;",
+    "extra": ""
+  },
+  "行排序与去重": {
+    "value": "banana\napple\n中文\napple\nBanana",
+    "extra": ""
+  },
+  "URL 解析": {
+    "value": "https://example.com:8443/search?q=%E4%B8%AD%E6%96%87&tag=a&tag=b#results",
+    "extra": ""
+  },
+  "YAML → JSON": {
+    "value": "name: 开发工具箱\nenabled: true\nusers:\n  - name: 小明\n    age: 18\n  - name: Alice\n    age: 25\n",
+    "extra": ""
+  },
+  "JSON → YAML": {
+    "value": "{\"name\":\"工具箱\",\"items\":[1,2],\"enabled\":true}",
+    "extra": ""
+  },
+  "整数进制": {
+    "value": "0xff",
+    "extra": ""
+  },
+  "JSON → CSV": {
+    "value": "[{\"name\":\"小明\",\"note\":\"包含,逗号\",\"age\":18},{\"name\":\"Alice\",\"note\":\"说\\\"你好\\\"\",\"age\":25}]",
+    "extra": ""
+  },
+  "CSV → JSON": {
+    "value": "name,note,age\n小明,\"包含,逗号\",18\nAlice,\"说\"\"你好\"\"\",25",
+    "extra": ""
+  },
+  "HTML → JSX": {
+    "value": "<label for=\"email\" class=\"field\" style=\"background-color: red;\"><input id=\"email\" tabindex=\"1\"></label>",
+    "extra": ""
+  },
+  "字符串命名": {
+    "value": "hello developer tools",
+    "extra": ""
+  },
+  "PHP → JSON": {
+    "value": "['name' => '小明', 'active' => true, 'items' => [1, 2, null]]",
+    "extra": ""
+  },
+  "JSON → PHP": {
+    "value": "{\"name\":\"小明\",\"active\":true,\"items\":[1,2,null]}",
+    "extra": ""
+  },
+  "PHP 序列化": {
+    "value": "{\"name\":\"Alice\",\"age\":18}",
+    "extra": ""
+  },
+  "PHP 反序列化": {
+    "value": "a:2:{s:4:\"name\";s:5:\"Alice\";s:3:\"age\";i:18;}",
+    "extra": ""
+  },
+  "SVG → CSS": {
+    "value": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\"><circle cx=\"12\" cy=\"12\" r=\"10\" fill=\"#336699\"/></svg>",
+    "extra": ""
+  },
+  "cURL → Code": {
+    "value": "curl https://example.com/api/users -X POST -H 'Content-Type: application/json' -d '{\"name\":\"Alice\"}'",
+    "extra": ""
+  },
+  "JSON → Code": {
+    "value": "{\"id\":1,\"name\":\"Alice\",\"active\":true,\"address\":{\"city\":\"上海\"},\"tags\":[\"dev\",\"tools\"]}",
+    "extra": ""
+  },
+  "Hex → ASCII": {
+    "value": "48656c6c6f20e4b8ade69687",
+    "extra": ""
+  },
+  "ASCII → Hex": {
+    "value": "Hello 中文",
+    "extra": ""
+  },
+  "Unix 时间戳": {
+    "value": "1700000000",
+    "extra": ""
+  },
+  "JWT": {
+    "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJkZW1vLXVzZXIiLCJuYW1lIjoi5rWL6K-V55So5oi3IiwiaWF0IjoxNzAwMDAwMDAwfQ.ZGVtby1zaWduYXR1cmU",
+    "extra": ""
+  },
+  "正则 RegExp": {
+    "value": "Contact alice@example.com or bob@example.org",
+    "extra": "[a-z]+@[a-z]+\\.[a-z]+"
+  },
+  "HTML 预览": {
+    "value": "<h1>预览测试</h1><p>支持 <strong>粗体</strong> 与中文。</p><ul><li>第一项</li><li>第二项</li></ul>",
+    "extra": ""
+  },
+  "文本 Diff": {
+    "value": "hello\n旧内容\n保留这一行\n",
+    "extra": "hello\n新内容\n保留这一行\n"
+  },
+  "字符串检查": {
+    "value": "你好🙂\nHello",
+    "extra": ""
+  },
+  "Markdown 预览": {
+    "value": "# 工具箱测试\n\n**粗体**、*斜体*、`const x = 1`\n\n- 中文\n- emoji 🙂\n\n```js\nconsole.log(\"Hello\");\n```",
+    "extra": ""
+  },
+  "Cron": {
+    "value": "*/15 9-18 * * 1-5",
+    "extra": ""
+  },
+  "颜色 Color": {
+    "value": "#336699",
+    "extra": ""
+  },
+  "UUID · ULID": {
+    "value": "3",
+    "extra": ""
+  },
+  "Lorem Ipsum": {
+    "value": "3",
+    "extra": ""
+  },
+  "二维码 QR": {
+    "value": "https://example.com/demo?text=hello",
+    "extra": ""
+  },
+  "哈希 Hash": {
+    "value": "hello",
+    "extra": ""
+  },
+  "随机字符串": {
+    "value": "32",
+    "extra": ""
+  },
+  "Base64 文本": {
+    "value": "你好，世界🙂",
+    "extra": ""
+  },
+  "Base64 图片": {
+    "value": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR4AWP4DwQACfsD/c8LaHIAAAAASUVORK5CYII=",
+    "extra": ""
+  },
+  "URL 编码": {
+    "value": "hello world/中文?a=1&b=2",
+    "extra": ""
+  },
+  "HTML 实体": {
+    "value": "<div title=\"你好\">Tom & Jerry</div>",
+    "extra": ""
+  },
+  "反斜杠转义": {
+    "value": "第一行\n第二行\t\"引号\"和\\路径",
+    "extra": ""
+  },
+  "X.509 证书": {
+    "value": "-----BEGIN CERTIFICATE-----\nMIICiTCCAg+gAwIBAgIQH0evqmIAcFBUTAGem2OZKjAKBggqhkjOPQQDAzCBhTELMAkGA1UE\nBhMCR0IxGzAZBgNVBAgTEkdyZWF0ZXIgTWFuY2hlc3RlcjEQMA4GA1UEBxMHU2FsZm9yZDEa\nMBgGA1UEChMRQ09NT0RPIENBIExpbWl0ZWQxKzApBgNVBAMTIkNPTU9ETyBFQ0MgQ2VydGlm\naWNhdGlvbiBBdXRob3JpdHkwHhcNMDgwMzA2MDAwMDAwWhcNMzgwMTE4MjM1OTU5WjCBhTEL\nMAkGA1UEBhMCR0IxGzAZBgNVBAgTEkdyZWF0ZXIgTWFuY2hlc3RlcjEQMA4GA1UEBxMHU2Fs\nZm9yZDEaMBgGA1UEChMRQ09NT0RPIENBIExpbWl0ZWQxKzApBgNVBAMTIkNPTU9ETyBFQ0Mg\nQ2VydGlmaWNhdGlvbiBBdXRob3JpdHkwdjAQBgcqhkjOPQIBBgUrgQQAIgNiAAQDR3svdcmC\nFYX7deSRFtSrYpn1PlILBs5BAH+X4QokPB0BBO490o0JlwzgdeT6+3eKKvUDYEs2ixYjFq0J\ncfRK9ChQtP6IHG4/bC8vCVlbpVsLM5niwz2J+Wos77LTBumjQjBAMB0GA1UdDgQWBBR1cacZ\nSBm8nZ3qQUfflMRId5nTeTAOBgNVHQ8BAf8EBAMCAQYwDwYDVR0TAQH/BAUwAwEB/zAKBggq\nhkjOPQQDAwNoADBlAjEA7wNbeqy3eApyt4jf/7VGFAkK+qDmfQjGGoe9GKhzvSbKYAydzpmf\nz1wPMOG+FDHqAjAU9JM8SaczepBGR7NjfRObTrdvGDeAU/7dIOA1mjbRxwG55tzd8/8dLDoW\nV9mSOdY=\n-----END CERTIFICATE-----",
+    "extra": ""
+  }
+}

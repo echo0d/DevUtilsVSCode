@@ -1,0 +1,457 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  padding: 0;
+  margin: 0;
+  background: var(--vscode-editor-background);
+  color: var(--vscode-editor-foreground);
+  font: 13px var(--vscode-font-family);
+}
+main {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  height: 100vh;
+}
+aside {
+  padding: 20px 12px;
+  border-right: 1px solid var(--vscode-panel-border);
+  overflow: auto;
+}
+h1 {
+  font-size: 18px;
+  margin: 0 0 8px;
+}
+small {
+  opacity: 0.65;
+}
+input,
+textarea,
+select {
+  background: var(--vscode-input-background);
+  color: var(--vscode-input-foreground);
+  border: 1px solid var(--vscode-input-border, transparent);
+  padding: 9px;
+  border-radius: 4px;
+}
+input {
+  width: 100%;
+  margin: 18px 0 8px;
+}
+button {
+  cursor: pointer;
+  border: 0;
+  border-radius: 4px;
+  padding: 8px 12px;
+  background: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+}
+button:hover {
+  opacity: 0.85;
+}
+nav button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  color: inherit;
+  margin: 2px 0;
+}
+nav button.active {
+  background: var(--vscode-list-activeSelectionBackground);
+  color: var(--vscode-list-activeSelectionForeground);
+}
+nav p {
+  opacity: 0.55;
+  font-size: 11px;
+  margin: 18px 8px 6px;
+}
+article {
+  padding: 24px;
+  overflow: auto;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+h2 {
+  margin: 0;
+}
+#hint {
+  min-height: 22px;
+  opacity: 0.7;
+}
+section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+label {
+  display: block;
+  margin-bottom: 8px;
+}
+textarea {
+  width: 100%;
+  height: 45vh;
+  resize: vertical;
+  font: 13px/1.6 var(--vscode-editor-font-family, monospace);
+}
+#extra {
+  height: 90px;
+  margin-top: 12px;
+}
+footer {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 12px 0;
+  flex-wrap: wrap;
+}
+#status {
+  min-height: 22px;
+  white-space: pre-wrap;
+  color: var(--vscode-errorForeground);
+}
+iframe {
+  width: 100%;
+  height: 300px;
+  background: white;
+  border: 0;
+}
+img {
+  max-width: 100%;
+  max-height: 350px;
+}
+#upload {
+  width: auto;
+  margin: 0;
+}
+#preview:empty {
+  display: none;
+}
+@media (max-width: 700px) {
+  main {
+    grid-template-columns: 170px 1fr;
+  }
+  section {
+    grid-template-columns: 1fr;
+  }
+  textarea {
+    height: 28vh;
+  }
+  article {
+    padding: 14px;
+  }
+}
+
+#operations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+button:focus-visible {
+  outline: 2px solid var(--vscode-focusBorder);
+  outline-offset: 2px;
+}
+
+.output-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+/* 工具工作区 */
+[hidden] {
+  display: none !important;
+}
+aside {
+  background: var(--vscode-sideBar-background, var(--vscode-editor-background));
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.brand-icon {
+  color: var(--vscode-textLink-foreground);
+  font: bold 24px monospace;
+}
+.brand h1 {
+  margin-bottom: 4px;
+}
+.page-header {
+  gap: 16px;
+  flex-wrap: wrap;
+}
+h2 {
+  font-size: 24px;
+  margin-top: 6px;
+}
+.toolbar,
+.inline {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.inline {
+  margin: 0;
+  white-space: nowrap;
+}
+input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+  accent-color: var(--vscode-button-background);
+}
+.secondary {
+  background: var(--vscode-button-secondaryBackground);
+  color: var(--vscode-button-secondaryForeground);
+}
+.quiet {
+  background: transparent;
+  color: var(--vscode-textLink-foreground);
+  padding: 4px 8px;
+  font-size: 12px;
+}
+.notice {
+  padding: 10px 12px;
+  border-left: 3px solid var(--vscode-textLink-foreground);
+  background: var(--vscode-textBlockQuote-background);
+}
+.settings {
+  display: flex;
+  gap: 16px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  padding: 16px;
+  margin: 20px 0;
+  border: 1px solid var(--vscode-panel-border);
+  border-radius: 8px;
+}
+.option {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  max-width: 100%;
+}
+.option span {
+  font-size: 12px;
+  opacity: 0.8;
+}
+.option input,
+.option select {
+  margin: 0;
+  min-width: 90px;
+  width: 180px;
+  max-width: 100%;
+}
+.option input[type="number"] {
+  width: 100px;
+}
+.option.checkbox-option {
+  flex-direction: row;
+  align-items: center;
+  min-height: 34px;
+}
+.workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 18px;
+}
+.card {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--vscode-panel-border);
+  border-radius: 8px;
+}
+.pane-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  min-height: 26px;
+}
+.pane-heading label {
+  margin: 0;
+  font-weight: 600;
+}
+.card textarea {
+  height: 42vh;
+  min-height: 180px;
+  display: block;
+}
+.secondary-input {
+  margin-top: 16px;
+}
+.secondary-input textarea {
+  height: 100px;
+  min-height: 70px;
+}
+.input-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+.output-actions {
+  margin-top: 14px;
+}
+#result {
+  max-height: 60vh;
+  overflow: auto;
+}
+.property-list {
+  display: flex;
+  flex-direction: column;
+}
+.property-row {
+  display: grid;
+  grid-template-columns: minmax(70px, 110px) minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: start;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--vscode-panel-border);
+}
+.property-key {
+  opacity: 0.65;
+  overflow-wrap: anywhere;
+}
+.property-value {
+  min-width: 0;
+}
+.property-value pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0;
+  font-family: var(--vscode-editor-font-family, monospace);
+}
+.property-row .property-row {
+  grid-template-columns: minmax(50px, 80px) minmax(0, 1fr) auto;
+}
+.property-row details summary {
+  cursor: pointer;
+  opacity: 0.8;
+}
+.line-result {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 0;
+}
+.line-result code {
+  overflow-wrap: anywhere;
+}
+.matches {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.matches td,
+.matches th {
+  padding: 10px;
+  border-bottom: 1px solid var(--vscode-panel-border);
+  overflow-wrap: anywhere;
+}
+.diff {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: var(--vscode-editor-font-family, monospace);
+}
+.added {
+  background: var(--vscode-diffEditor-insertedTextBackground, #23863644);
+}
+.removed {
+  background: var(--vscode-diffEditor-removedTextBackground, #da363344);
+  text-decoration: line-through;
+}
+.swatch {
+  height: 100px;
+  border-radius: 6px;
+  border: 1px solid var(--vscode-panel-border);
+  margin: 14px 0;
+}
+#preview:not(:empty) {
+  margin-top: 16px;
+}
+#status {
+  padding: 12px 0;
+}
+#status.success {
+  color: var(--vscode-testing-iconPassed);
+}
+#status.working {
+  color: var(--vscode-descriptionForeground);
+}
+.comparison {
+  grid-template-columns: minmax(0, 1fr);
+}
+.comparison .input-area {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+}
+.comparison .secondary-input {
+  margin-top: 0;
+}
+.comparison .secondary-input label {
+  min-height: 26px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+}
+.comparison .secondary-input textarea {
+  height: 42vh;
+}
+@media (max-width: 1050px) {
+  .workbench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .card textarea {
+    height: 30vh;
+  }
+}
+@media (max-width: 700px) {
+  .comparison .input-area {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .page-header {
+    align-items: flex-start;
+  }
+  .card {
+    padding: 12px;
+  }
+  .property-row {
+    grid-template-columns: 75px minmax(0, 1fr) auto;
+  }
+}
+
+.workbench {
+  align-items: start;
+}
+.checkbox-option input[type="checkbox"] {
+  width: auto;
+  min-width: 0;
+}
+.comparison #extra {
+  height: 42vh;
+  min-height: 180px;
+}
+.compact-input #input {
+  height: 110px;
+  min-height: 80px;
+}
+.option textarea {
+  width: min(520px, 65vw);
+  height: 100px;
+  min-height: 70px;
+  margin: 0;
+  font-family: var(--vscode-editor-font-family, monospace);
+}
+#status.idle {
+  color: var(--vscode-descriptionForeground);
+}
