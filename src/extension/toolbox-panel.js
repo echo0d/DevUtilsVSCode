@@ -6,7 +6,7 @@ function openToolbox(vscode, context) {
   const input = editor?.document.getText(editor.selection) || "";
   const panel = vscode.window.createWebviewPanel(
     "devutils.toolbox",
-    "DevUtils VS Code",
+    "DevUtils",
     vscode.ViewColumn.Active,
     {
       enableScripts: true,

@@ -5,3 +5,4 @@ webview/app.bundle.js
 *.vsix
 .DS_Store
 *.log
+release/

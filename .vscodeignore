@@ -10,3 +10,6 @@ docs/**
 webview/app.js
 webview/options.js
 webview/result-view.js
+
+.github/**
+release/**

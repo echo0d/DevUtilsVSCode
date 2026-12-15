@@ -2,7 +2,7 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "运行 DevUtils VS Code",
+      "name": "运行 DevUtils",
       "type": "extensionHost",
       "request": "launch",
       "preLaunchTask": "npm: build",
