@@ -41,22 +41,3 @@ npm run package
 每次处理限时 10 秒，上传图片上限为 5 MB、1600 万像素。HTML / Markdown 预览禁用脚本和外部资源。
 
 功能参考 [DevUtils](https://devutils.com/)，本项目独立实现。
-
-## 发布
-
-本地生成通用版及 macOS、Windows、Linux 的 x64/ARM64 安装包，输出到 `release/`，同时生成 SHA-256 校验文件。
-
-```sh
-npm run package:release
-```
-
-通常安装文件名含 `universal` 的通用版即可。平台专用包携带 VS Code 的平台标记，当前功能相同；其他平台仍需实际运行验证。
-
-推送与 `package.json` 版本一致的标签后，GitHub Actions 会自动构建并上传到对应 Release。例如当前版本为 `0.1.0`。
-
-```sh
-git tag v0.1.0
-git push origin v0.1.0
-```
-
-也可在 Actions 中手动运行 `Release VSIX`，填写已有标签。流程使用仓库自带的 `GITHUB_TOKEN`，无需另外配置发布令牌。上传至 GitHub Release 不会发布到 VS Code Marketplace。
