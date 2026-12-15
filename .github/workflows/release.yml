@@ -10,12 +10,17 @@ on:
         description: "已有版本标签，例如 v0.1.0"
         required: true
         type: string
+      build_ref:
+        description: "构建源码的分支、标签或提交；默认使用最新 main"
+        required: false
+        default: "main"
+        type: string
 
 permissions:
   contents: read
 
 concurrency:
-  group: release-${{ inputs.tag || github.ref }}
+  group: release-${{ inputs.tag || github.ref_name }}
   cancel-in-progress: false
 
 jobs:
@@ -30,7 +35,7 @@ jobs:
       - name: Checkout version
         uses: actions/checkout@v6
         with:
-          ref: ${{ inputs.tag || github.ref }}
+          ref: ${{ inputs.build_ref || inputs.tag || github.ref }}
           persist-credentials: false
 
       - name: Set up Node.js
